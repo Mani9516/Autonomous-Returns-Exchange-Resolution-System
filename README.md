@@ -1,5 +1,7 @@
 # Autonomous-Returns-Exchange-Resolution-Agent
 
+**Frontend on Vercel:** step-by-step guide in [docs/VERCEL.md](docs/VERCEL.md) (set Git **Root Directory** to `frontend`, set `NEXT_PUBLIC_API_URL` to your API).
+
 Overview
 
 The Autonomous Returns & Exchange Resolution System is an enterprise-grade AI platform that transforms how e-commerce companies process returns and exchanges.

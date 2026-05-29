@@ -1,5 +1,7 @@
 # Deploy the frontend on Vercel
 
+Short version: import this GitHub repo in Vercel, set **Root Directory** to **`frontend`** *or* leave root as `.` and use the repo’s root **`vercel.json`** (it runs install/build inside `frontend/`). Add **`NEXT_PUBLIC_API_URL`**, then deploy. The **FastAPI** app must be hosted separately (Railway, Render, Fly, etc.).
+
 This repo’s UI is the **Next.js app** in `frontend/`. The **Python API** (`backend/`) is not run by Vercel in this setup—you host the API elsewhere and point the UI at it.
 
 ## 1. Deploy the API first (required)
@@ -19,8 +21,9 @@ Note your public HTTPS origin, e.g. `https://ares-api.railway.app`.
 ## 2. Create a Vercel project
 
 1. Go to [vercel.com](https://vercel.com) → **Add New…** → **Project** → import `Mani9516/Autonomous-Returns-Exchange-Resolution-Agent` (or your fork).
-2. Under **Root Directory**, choose **`frontend`** (important).
-3. Framework: **Next.js** (auto-detected). Build: `npm run build`, Output: default.
+2. **Option A (recommended):** Under **Root Directory**, choose **`frontend`**. Framework: **Next.js**. Leave install/build as defaults (`npm install`, `npm run build`).
+3. **Option B:** Leave **Root Directory** as **`.`** (repository root). The root **`vercel.json`** in this repo runs `cd frontend && npm install` and `cd frontend && npm run build` so `package.json` is found.
+4. Framework: **Next.js** (auto-detected when using Option A). With Option B, if the UI still mis-detects the framework, pick **Next.js** or **Other** and ensure the override commands match `vercel.json` (or clear overrides so `vercel.json` applies).
 
 ## 3. Environment variables
 
@@ -50,6 +53,7 @@ Follow the prompts; for production: `npx vercel --prod`.
 
 ## Troubleshooting
 
+- **`npm error path /vercel/path0/package.json` / ENOENT:** Vercel ran `npm install` at the repo root. Fix with **Option A** (set **Root Directory** to `frontend`) or **Option B** (keep root and rely on root **`vercel.json`** `installCommand` / `buildCommand`).
 - **API calls fail / CORS**: Ensure `NEXT_PUBLIC_API_URL` is correct and the backend allows your Vercel origin.
 - **Build fails**: Run `npm run build` locally inside `frontend` and fix errors before pushing.
 - **Turbopack / lockfile warnings**: `next.config.mjs` sets `turbopack.root` to this app folder so builds are stable when another `package-lock.json` exists higher in the tree.
