@@ -53,7 +53,8 @@ Follow the prompts; for production: `npx vercel --prod`.
 
 ## Troubleshooting
 
-- **`npm error path /vercel/path0/package.json` / ENOENT:** Vercel ran `npm install` at the repo root. Fix with **Option A** (set **Root Directory** to `frontend`) or **Option B** (keep root and rely on root **`vercel.json`** `installCommand` / `buildCommand`).
+- **Build log shows `next build` OK but deploy still fails:** In **Project → Settings → General**, set **Root Directory** to **`frontend`**, clear **Output Directory** / **Build Command** overrides in the dashboard, and **delete the root `vercel.json`** so Vercel uses the default Next.js flow. Redeploy. (Keeping repo root as `.` with **`vercel.json`** + **`outputDirectory`: `frontend/.next`** is the alternative; if that errors, prefer Root Directory `frontend` only.)
+- **`npm error path .../package.json` / ENOENT:** Vercel ran `npm install` at the repo root. Use **Root Directory** `frontend` or the root **`vercel.json`** `installCommand` / `buildCommand`.
 - **API calls fail / CORS**: Ensure `NEXT_PUBLIC_API_URL` is correct and the backend allows your Vercel origin.
 - **Build fails**: Run `npm run build` locally inside `frontend` and fix errors before pushing.
 - **Turbopack / lockfile warnings**: `next.config.mjs` sets `turbopack.root` to this app folder so builds are stable when another `package-lock.json` exists higher in the tree.
