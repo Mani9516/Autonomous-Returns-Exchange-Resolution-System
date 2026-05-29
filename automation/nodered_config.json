@@ -1,0 +1,61 @@
+[
+  {
+    "id": "return_trigger",
+    "type": "http in",
+    "name": "Return Submitted Webhook",
+    "url": "/webhook/return-submitted",
+    "method": "post",
+    "x": 100,
+    "y": 100,
+    "wires": [["validate_payload"]]
+  },
+  {
+    "id": "validate_payload",
+    "type": "function",
+    "name": "Validate & Enrich Payload",
+    "func": "const body = msg.payload;\nif (!body.order_number || !body.reason) {\n  msg.payload = { error: 'Missing required fields' };\n  return [null, msg];\n}\n\nmsg.payload = {\n  ...body,\n  timestamp: new Date().toISOString(),\n  source: 'nodered_automation',\n  priority: body.value > 500 ? 'HIGH' : 'NORMAL'\n};\n\nreturn [msg, null];",
+    "x": 340,
+    "y": 100,
+    "wires": [["forward_to_fastapi"], ["error_response"]]
+  },
+  {
+    "id": "forward_to_fastapi",
+    "type": "http request",
+    "name": "Forward to FastAPI AI Orchestration",
+    "method": "POST",
+    "ret": "obj",
+    "url": "http://backend:8000/api/v1/returns/submit",
+    "x": 600,
+    "y": 60,
+    "wires": [["send_notification"]]
+  },
+  {
+    "id": "send_notification",
+    "type": "function",
+    "name": "Notify Discord Bot",
+    "func": "const result = msg.payload;\nmsg.payload = {\n  content: `🤖 New Return Case: **${result.case_id}** is now being processed by the AI system.`,\n  embeds: [{\n    title: 'Return Processing Started',\n    color: 0x7C3AED,\n    fields: [\n      { name: 'Case ID', value: result.case_id, inline: true },\n      { name: 'Status', value: result.status, inline: true }\n    ]\n  }]\n};\nreturn msg;",
+    "x": 880,
+    "y": 60,
+    "wires": [["discord_webhook"]]
+  },
+  {
+    "id": "discord_webhook",
+    "type": "http request",
+    "name": "Discord Notification",
+    "method": "POST",
+    "ret": "obj",
+    "url": "${DISCORD_WEBHOOK_URL}",
+    "x": 1100,
+    "y": 60,
+    "wires": [[]]
+  },
+  {
+    "id": "error_response",
+    "type": "http response",
+    "name": "Error Response",
+    "statusCode": "400",
+    "x": 600,
+    "y": 140,
+    "wires": []
+  }
+]
