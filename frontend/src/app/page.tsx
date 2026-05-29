@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { authApi } from "@/lib/api";
+import { BrandMark } from "@/components/BrandMark";
 
 const FEATURES = [
   { icon: "🤖", label: "Multi-Agent AI", desc: "LangGraph + CrewAI + AutoGen" },
@@ -45,7 +46,7 @@ export default function HomePage() {
       {/* Header */}
       <header className="px-8 py-5 flex items-center justify-between glass border-b border-white/5">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center text-sm font-bold">A</div>
+          <BrandMark size={32} className="rounded-lg" />
           <span className="font-semibold text-sm tracking-wide">ARES</span>
           <span className="text-xs text-slate-500 ml-1">Autonomous Returns & Exchange</span>
         </div>

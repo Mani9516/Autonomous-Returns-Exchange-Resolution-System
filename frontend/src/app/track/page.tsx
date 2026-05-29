@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { returnsApi, ReturnCase } from "@/lib/api";
+import { BrandMark } from "@/components/BrandMark";
 import { Suspense } from "react";
 
 const STATUS_MAP: Record<string, { label: string; cls: string; icon: string; color: string }> = {
@@ -56,7 +57,10 @@ function TrackPageContent() {
           </svg>
           <span className="text-sm font-medium">Back</span>
         </button>
-        <h1 className="text-sm font-semibold gradient-text-purple">Track Return Case</h1>
+        <div className="flex items-center gap-2">
+          <BrandMark size={24} className="rounded-md" />
+          <h1 className="text-sm font-semibold gradient-text-purple">Track Return Case</h1>
+        </div>
         <div className="w-20" />
       </header>
 
@@ -103,7 +107,6 @@ function TrackPageContent() {
                     disabled={humanReviewLoading}
                     onClick={async () => {
                       setHumanReviewLoading(true);
-                      setHumanReviewMsg("");
                       try {
                         await returnsApi.requestHumanReview(caseData.case_id);
                         await fetchCase(caseData.case_id);

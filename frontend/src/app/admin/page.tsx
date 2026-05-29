@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { analyticsApi, returnsApi, ReturnCase } from "@/lib/api";
+import { BrandMark } from "@/components/BrandMark";
 
 const STATUS_MAP: Record<string, { label: string; cls: string; icon: string }> = {
   processing:   { label: "Processing",   cls: "status-processing", icon: "⟳" },
@@ -104,7 +105,7 @@ export default function AdminDashboard() {
       <aside className="w-60 flex-shrink-0 glass border-r border-white/5 flex flex-col py-6">
         <div className="px-5 mb-8">
           <div className="flex items-center gap-2 mb-1">
-            <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center text-xs font-bold">A</div>
+            <BrandMark size={28} className="rounded-md" />
             <span className="font-bold text-sm">ARES Admin</span>
           </div>
           <p className="text-xs text-slate-500 ml-9">v2.0.0</p>

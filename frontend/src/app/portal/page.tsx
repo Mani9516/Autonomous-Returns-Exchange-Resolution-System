@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { returnsApi, streamCaseProcessing, AgentUpdate } from "@/lib/api";
+import { BrandMark } from "@/components/BrandMark";
 
 const REASONS = [
   { value: "damaged", label: "Damaged Item", icon: "💥" },
@@ -149,7 +150,10 @@ export default function CustomerPortal() {
           </svg>
           <span className="text-sm font-medium">Back</span>
         </button>
-        <h1 className="text-sm font-semibold gradient-text-purple">Customer Return Portal</h1>
+        <div className="flex items-center gap-2">
+          <BrandMark size={24} className="rounded-md" />
+          <h1 className="text-sm font-semibold gradient-text-purple">Customer Return Portal</h1>
+        </div>
         <div className="w-20" />
       </header>
 
