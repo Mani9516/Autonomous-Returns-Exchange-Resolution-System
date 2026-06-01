@@ -1,6 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "nextjs",
-  "installCommand": "bash -lc 'if [ -f frontend/package.json ]; then npm install && npm install --prefix frontend; else npm install; fi'",
-  "buildCommand": "bash -lc 'if [ -f frontend/package.json ]; then npm run build --prefix frontend; else npm run build; fi'"
+  "framework": "nextjs"
 }
