@@ -164,3 +164,24 @@ Lower operational costs
 Customer Benefits
 Instant decisions
 
+## Local development
+
+**Backend** (from `backend/`):
+
+```bash
+pip install -r requirements.txt
+uvicorn main:app --reload --host 127.0.0.1 --port 8000
+```
+
+**Frontend** — install and run **only** inside `frontend/`. Do **not** run `npm install` at the repository root; a root `node_modules` can hoist a second copy of Next.js and cause runtime errors such as `Cannot find module '../../segment'`.
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Set `NEXT_PUBLIC_API_URL` to your API (for example `http://127.0.0.1:8000`) if it is not already in `frontend/.env.local`. Then open `http://localhost:3000`.
+
+**If you still see `../../segment` or split `node_modules/next` paths:** stop every dev server and any `node` using this repo, delete the **`node_modules` folder at the repo root** (not only `frontend/node_modules`), delete **`frontend/.next`**, then run `npm install` again inside **`frontend/`** only.
+

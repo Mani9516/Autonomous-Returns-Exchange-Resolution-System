@@ -53,6 +53,7 @@ Follow the prompts; for production: `npx vercel --prod`.
 
 ## Troubleshooting
 
+- **Local dev: `Cannot find module '../../segment'`** — Usually two copies of Next.js are installed (repo root `node_modules` plus `frontend/node_modules`). This repo does not use a root npm workspace: only run `npm install` inside `frontend/`. Remove the **root** `node_modules` directory, remove `frontend/.next`, stop all Node/Next processes if files are locked on Windows, then `cd frontend && npm install` and `npm run dev` again.
 - **Build log shows `next build` OK but deploy still fails:** In **Project → Settings → General**, set **Root Directory** to **`frontend`**, clear **Output Directory** / **Build Command** overrides in the dashboard, and **delete the root `vercel.json`** so Vercel uses the default Next.js flow. Redeploy. (Keeping repo root as `.` with **`vercel.json`** + **`outputDirectory`: `frontend/.next`** is the alternative; if that errors, prefer Root Directory `frontend` only.)
 - **`npm error path .../package.json` / ENOENT:** Vercel ran `npm install` at the repo root. Use **Root Directory** `frontend` or the root **`vercel.json`** `installCommand` / `buildCommand`.
 - **API calls fail / CORS**: Ensure `NEXT_PUBLIC_API_URL` is correct and the backend allows your Vercel origin.
