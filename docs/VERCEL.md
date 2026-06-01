@@ -20,10 +20,11 @@ Note your public HTTPS origin, e.g. `https://ares-api.railway.app`.
 
 ## 2. Create a Vercel project
 
-1. Go to [vercel.com](https://vercel.com) → **Add New…** → **Project** → import `Mani9516/Autonomous-Returns-Exchange-Resolution-Agent` (or your fork).
-2. **Option A (recommended):** Under **Root Directory**, choose **`frontend`**. Framework: **Next.js**. Leave install/build as defaults (`npm install`, `npm run build`).
-3. **Option B:** Leave **Root Directory** as **`.`** (repository root). The root **`vercel.json`** in this repo runs `cd frontend && npm install` and `cd frontend && npm run build` so `package.json` is found.
-4. Framework: **Next.js** (auto-detected when using Option A). With Option B, if the UI still mis-detects the framework, pick **Next.js** or **Other** and ensure the override commands match `vercel.json` (or clear overrides so `vercel.json` applies).
+1. Go to [vercel.com](https://vercel.com) → **Add New…** → **Project** → import your GitHub repo.
+2. **Clear dashboard overrides:** Open **Settings → General → Build & Development**. If **Install Command**, **Build Command**, or **Output Directory** are set to custom values (for example `cd frontend && npm install`), click **Override** toggles off so the repo’s **`vercel.json`** is used. Stale overrides are the usual cause of **“No Next.js version detected”** or failed installs.
+3. **Option A (recommended):** Under **Root Directory**, choose **`frontend`**. Framework: **Next.js**. With overrides cleared, defaults plus root **`vercel.json`** work: install runs in **`frontend/`** when the build cwd is already **`frontend`**.
+4. **Option B:** Leave **Root Directory** as **`.`** (repository root). Root **`package.json`** lists **`next`** so Vercel can detect the framework; **`vercel.json`** runs **`npm install`** at the root (minimal `next`/`react`) and **`npm install --prefix frontend`**, then **`npm run build --prefix frontend`**.
+5. Framework preset: **Next.js** (or rely on `"framework": "nextjs"` in `vercel.json`).
 
 ## 3. Environment variables
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState, startTransition } from "react";
 import { useRouter } from "next/navigation";
 import { analyticsApi, returnsApi, ReturnCase } from "@/lib/api";
 import { BrandMark } from "@/components/BrandMark";
@@ -33,14 +33,7 @@ export default function AdminDashboard() {
   const [selectedCase, setSelectedCase] = useState<ReturnCase | null>(null);
   const [deciding, setDeciding] = useState(false);
 
-  useEffect(() => {
-    const stored = localStorage.getItem("user");
-    if (!stored) { router.push("/"); return; }
-    setUser(JSON.parse(stored));
-    fetchData();
-  }, []);
-
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     setLoading(true);
     try {
       const [analyticsRes, casesRes] = await Promise.all([
@@ -54,7 +47,21 @@ export default function AdminDashboard() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [router]);
+
+  useEffect(() => {
+    const stored = localStorage.getItem("user");
+    if (!stored) {
+      router.push("/");
+      return;
+    }
+    startTransition(() => {
+      setUser(JSON.parse(stored));
+    });
+    queueMicrotask(() => {
+      void fetchData();
+    });
+  }, [router, fetchData]);
 
   const handleDecision = async (caseId: string, decision: string, reason?: string) => {
     setDeciding(true);

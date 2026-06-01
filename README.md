@@ -173,13 +173,15 @@ pip install -r requirements.txt
 uvicorn main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-**Frontend** — install and run **only** inside `frontend/`. Do **not** run `npm install` at the repository root; a root `node_modules` can hoist a second copy of Next.js and cause runtime errors such as `Cannot find module '../../segment'`.
+**Frontend** — for day-to-day work, install and run **only** inside `frontend/`:
 
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
+
+The repo has a **minimal root `package.json`** (with `next` / `react` / `react-dom`) so **Vercel** can detect Next.js when the project root is the repository root. **Locally, do not run `npm install` at the repository root** unless you know you need it—doing so creates a **root `node_modules`** and can bring back runtime errors such as `Cannot find module '../../segment'` (two copies of Next.js).
 
 Set `NEXT_PUBLIC_API_URL` to your API (for example `http://127.0.0.1:8000`) if it is not already in `frontend/.env.local`. Then open `http://localhost:3000`.
 

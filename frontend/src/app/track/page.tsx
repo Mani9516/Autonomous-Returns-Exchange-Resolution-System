@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { returnsApi, ReturnCase } from "@/lib/api";
 import { BrandMark } from "@/components/BrandMark";
@@ -28,11 +28,7 @@ function TrackPageContent() {
   const [error, setError] = useState("");
   const [humanReviewLoading, setHumanReviewLoading] = useState(false);
 
-  useEffect(() => {
-    if (initialCase) fetchCase(initialCase);
-  }, []);
-
-  const fetchCase = async (id: string) => {
+  const fetchCase = useCallback(async (id: string) => {
     if (!id.trim()) return;
     setLoading(true);
     setError("");
@@ -46,7 +42,14 @@ function TrackPageContent() {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    if (!initialCase) return;
+    queueMicrotask(() => {
+      void fetchCase(initialCase);
+    });
+  }, [initialCase, fetchCase]);
 
   return (
     <div className="min-h-screen relative z-10">
@@ -207,7 +210,9 @@ function TrackPageContent() {
                           {t.agent} · {new Date(t.timestamp).toLocaleString()}
                         </div>
                         {t.reason && (
-                          <div className="text-xs text-slate-400 mt-1 italic">"{t.reason}"</div>
+                          <div className="text-xs text-slate-400 mt-1 italic">
+                            &ldquo;{t.reason}&rdquo;
+                          </div>
                         )}
                       </div>
                     </div>

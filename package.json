@@ -1,0 +1,13 @@
+{
+  "name": "autonomous-returns-exchange",
+  "private": true,
+  "description": "Repo root. The Next.js app and its full dependency tree live in frontend/. These deps satisfy Vercel's Next.js version probe at the repository root.",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "next": "^16.2.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}
